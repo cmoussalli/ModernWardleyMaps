@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wardley Maps Viewer - Multiple Canvas Example</title>
+
+    <link href="css/modernwardleymaps.css" rel="stylesheet">
+
+    <style>
+        /* Page-specific styles */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: #1e1e1e;
+        }
+
+        .page-header {
+            padding: 20px;
+            background: #2d2d2d;
+            color: #fff;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin: 0;
+        }
+
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            flex: 1;
+        }
+
+        .viewer-container {
+            display: flex;
+            flex-direction: column;
+            background: #2d2d2d;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: #2d2d2d;
+            color: #d4d4d4;
+            border: 1px solid #3e3e42;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 12px;
+            resize: vertical;
+        }
+
+        .canvas-container {
+            flex: 1;
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: auto;
+            min-height: 500px;
+        }
+
+        @media (max-width: 1200px) {
+            .canvas-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="canvas-grid">
+        <!-- First Canvas -->
+        <div class="viewer-container">
+            <div class="viewer-toolbar">
+                <h2>Tea Shop Map (Viewer Mode)</h2>
+                <div class="button-group">
+                    <button class="btn" onclick="loadTeaShopXY()">Load Tea Shop (XY)</button>
+                    <button class="btn" onclick="loadTeaShopYX()">Load Tea Shop (YX)</button>
+                    <button class="btn btn-secondary" onclick="exportImageFromCanvas('map-canvas-1', 'tea-shop-map.png')">Export PNG</button>
+                </div>
+                <textarea id="script1" rows="10"></textarea>
+            </div>
+
+            <div class="error-message" id="error-message-1"></div>
+            <div class="canvas-container">
+                <canvas id="map-canvas-1" class="wardley-map"></canvas>
+            </div>
+        </div>
+
+        <!-- Second Canvas -->
+        <div class="viewer-container">
+            <div class="viewer-toolbar">
+                <h2>Coffee Shop Map (Editor Mode)</h2>
+                <div class="button-group">
+                    <button class="btn" onclick="loadCoffeeShopXY()">Load Coffee Shop (XY, Editable)</button>
+                    <button class="btn" onclick="loadCoffeeShopYX()">Load Coffee Shop (YX, Editable)</button>
+                    <button class="btn btn-secondary" onclick="exportImageFromCanvas('map-canvas-2', 'coffee-shop-map.png')">Export PNG</button>
+                </div>
+                <textarea id="script2" rows="10"></textarea>
+            </div>
+
+            <div class="error-message" id="error-message-2"></div>
+
+            <div class="canvas-container">
+                <canvas id="map-canvas-2" class="wardley-map"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/modernwardleymaps.js"></script>
+    <script>
+        // Example-specific functions
+        function loadTeaShopXY() {
+            const script = `title Tea Shop
+anchor Business [0.63, 0.95]
+anchor Public [0.78, 0.95]
+component Cup of Tea [0.61, 0.79]
+component Cup [0.78, 0.73]
+component Tea [0.81, 0.63]
+component Hot Water [0.80, 0.52]
+component Water [0.82, 0.38]
+component Kettle [0.35, 0.43]
+component Power [0.70, 0.10]
+evolve Kettle 0.62
+evolve Power 0.89
+Business->Cup of Tea
+Public->Cup of Tea
+Cup of Tea->Cup
+Cup of Tea->Tea
+Cup of Tea->Hot Water
+Hot Water->Water
+Hot Water->Kettle
+Kettle->Power
+note Standardising power allows Kettles to evolve [0.49, 0.25]
+`;
+
+            // Using 'xy' coordinate system in viewer mode
+            loadScriptToCanvas('map-canvas-1', script, 'xy', 'viewer');
+        }
+
+        function loadTeaShopYX() {
+            const script = `title Tea Shop
+anchor Business [0.63, 0.95]
+anchor Public [0.78, 0.95]
+component Cup of Tea [0.61, 0.79]
+component Cup [0.78, 0.73]
+component Tea [0.81, 0.63]
+component Hot Water [0.80, 0.52]
+component Water [0.82, 0.38]
+component Kettle [0.35, 0.43]
+component Power [0.70, 0.10]
+evolve Kettle 0.62
+evolve Power 0.89
+Business->Cup of Tea
+Public->Cup of Tea
+Cup of Tea->Cup
+Cup of Tea->Tea
+Cup of Tea->Hot Water
+Hot Water->Water
+Hot Water->Kettle
+Kettle->Power
+note Standardising power allows Kettles to evolve [0.49, 0.25]
+style wardley`;
+
+            // Using 'yx' coordinate system in viewer mode
+            loadScriptToCanvas('map-canvas-1', script, 'yx', 'viewer');
+        }
+
+        function loadCoffeeShopXY() {
+            const script = `title Coffee Shop
+anchor Customer [0.95, 0.95]
+component Espresso [0.65, 0.85]
+component Coffee Beans [0.45, 0.65]
+component Grinder [0.50, 0.55]
+component Espresso Machine [0.40, 0.45]
+component Water Supply [0.85, 0.30]
+component Electricity [0.90, 0.15]
+Customer->Espresso
+Espresso->Coffee Beans
+Espresso->Grinder
+Espresso->Espresso Machine
+Grinder->Electricity
+Espresso Machine->Electricity
+Espresso Machine->Water Supply
+evolve Coffee Beans 0.75
+evolve Grinder 0.80
+note Specialty beans differentiate the product [0.35, 0.75]
+style wardley`;
+
+            // Using 'xy' coordinate system in editor mode (allows dragging)
+            loadScriptToCanvas('map-canvas-2', script, 'xy', 'editor');
+        }
+
+        function loadCoffeeShopYX() {
+            const script = `title Coffee Shop
+anchor Customer [0.95, 0.95]
+component Espresso [0.65, 0.85]
+component Coffee Beans [0.45, 0.65]
+component Grinder [0.50, 0.55]
+component Espresso Machine [0.40, 0.45]
+component Water Supply [0.85, 0.30]
+component Electricity [0.90, 0.15]
+Customer->Espresso
+Espresso->Coffee Beans
+Espresso->Grinder
+Espresso->Espresso Machine
+Grinder->Electricity
+Espresso Machine->Electricity
+Espresso Machine->Water Supply
+evolve Coffee Beans 0.75
+evolve Grinder 0.80
+note Specialty beans differentiate the product [0.35, 0.75]
+style wardley`;
+
+            // Using 'yx' coordinate system in editor mode (allows dragging)
+            loadScriptToCanvas('map-canvas-2', script, 'yx', 'editor');
+        }
+
+        // Note: No need for manual initialization!
+        // The library automatically initializes all canvas elements with IDs starting with "map-canvas-"
+        // This is handled by autoInitWardleyViewers() in modernwardleymaps.js
+    </script>
+</body>
+</html>

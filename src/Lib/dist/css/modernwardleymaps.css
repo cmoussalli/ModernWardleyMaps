@@ -1,0 +1,82 @@
+/* Wardley Maps Generic Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #1e1e1e;
+    color: #d4d4d4;
+}
+
+/* Canvas Styles */
+canvas {
+    display: block;
+}
+
+canvas.dragging {
+    cursor: grabbing !important;
+}
+
+/* Button Styles */
+.btn {
+    padding: 8px 16px;
+    background: #4ecdc4;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: #45b8af;
+}
+
+.btn-secondary {
+    background: #666;
+}
+
+.btn-secondary:hover {
+    background: #555;
+}
+
+/* Error Message Styles */
+.error-message {
+    display: none;
+    padding: 12px;
+    background: #5a1d1d;
+    color: #ff6b6b;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+/* Toolbar Styles */
+.viewer-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #3d3d3d;
+    border-radius: 8px;
+}
+
+.viewer-toolbar h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 18px;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+}
